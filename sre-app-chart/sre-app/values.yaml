@@ -1,0 +1,51 @@
+namespace: sre-app
+
+admin:
+  user: "user"
+  password: "spassword"
+
+replicaCount: 4
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "128Mi"
+  limits:
+    cpu: "500m"
+    memory: "256Mi"
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+image:
+  repository: sre-app
+  tag: latest
+  pullPolicy: IfNotPresent
+
+rollingUpdate:
+  maxUnavailable: 25%
+  maxSurge: 25%
+
+podDisruptionBudget:
+  minAvailable: 3
+
+serviceAccount:
+  create: true
+  name: sre-app-service-account
+  annotations: {}
+ingress:
+  enabled: false
+httpRoute:
+  enabled: false
+  autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 10
+  averageCPUUtilization: 80
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  averageCPUUtilization: 80
